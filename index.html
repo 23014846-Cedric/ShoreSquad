@@ -86,9 +86,23 @@
                 <h2 id="map-title">Cleanup Events Near You</h2>
                 <p>Discover beach cleanup events in your area and join the movement!</p>
                 <div class="map-container">
-                    <div id="cleanup-map" class="map-placeholder" role="application" aria-label="Interactive map showing beach cleanup locations">
-                        <p>🗺️ Interactive Map Loading...</p>
-                        <p class="map-fallback">Enable JavaScript to view the interactive map</p>
+                    <div class="next-cleanup-info">
+                        <h3>📍 Next Cleanup Location</h3>
+                        <p><strong>Pasir Ris Beach</strong> - Street View Asia</p>
+                        <p>📅 Coordinates: 1.381497, 103.955574</p>
+                    </div>
+                    <div class="google-map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?width=100%25&amp;height=400&amp;hl=en&amp;q=1.381497,103.955574+(Next%20Cleanup%20-%20Pasir%20Ris)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Google Map showing next beach cleanup location at Pasir Ris"
+                            aria-label="Interactive Google Map displaying the next beach cleanup location at Pasir Ris Beach, Singapore">
+                        </iframe>
                     </div>
                 </div>
             </div>

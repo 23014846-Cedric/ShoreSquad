@@ -360,6 +360,37 @@ section p {
     overflow: hidden;
 }
 
+.next-cleanup-info {
+    background: linear-gradient(135deg, var(--ocean-blue), var(--deep-navy));
+    color: var(--clean-white);
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.next-cleanup-info h3 {
+    color: var(--clean-white);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-xl);
+}
+
+.next-cleanup-info p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--spacing-xs);
+}
+
+.google-map-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+}
+
+.google-map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
 .map-placeholder {
     height: 400px;
     display: flex;
@@ -710,6 +741,18 @@ section p {
     .footer-content {
         grid-template-columns: 1fr;
         text-align: center;
+    }
+    
+    .next-cleanup-info {
+        padding: var(--spacing-lg);
+    }
+    
+    .next-cleanup-info h3 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .google-map-container {
+        height: 300px;
     }
 }
 

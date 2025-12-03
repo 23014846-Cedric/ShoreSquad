@@ -316,101 +316,15 @@ const Weather = {
     }
 };
 
-// Map Functionality
+// Map Functionality (Disabled - Using Google Maps iframe instead)
 const MapManager = {
     map: null,
     markers: [],
     
     init() {
-        const mapContainer = document.getElementById('cleanup-map');
-        
-        // Check if Leaflet is available (would be loaded from CDN)
-        if (typeof L === 'undefined') {
-            this.displayFallback();
-            return;
-        }
-        
-        try {
-            this.map = L.map('cleanup-map').setView([37.7749, -122.4194], 10);
-            
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '© OpenStreetMap contributors'
-            }).addTo(this.map);
-            
-            this.addCleanupEvents();
-            
-        } catch (error) {
-            console.error('Map initialization error:', error);
-            this.displayFallback();
-        }
-    },
-    
-    displayFallback() {
-        const mapContainer = document.getElementById('cleanup-map');
-        mapContainer.innerHTML = `
-            <div class="map-fallback-content">
-                <h3>🗺️ Beach Cleanup Locations</h3>
-                <div class="location-list">
-                    <div class="location-item">
-                        <h4>🏖️ Ocean Beach Cleanup</h4>
-                        <p>📅 Saturday, Dec 7, 2025 - 9:00 AM</p>
-                        <p>📍 Ocean Beach, San Francisco</p>
-                        <p>👥 23 volunteers signed up</p>
-                    </div>
-                    <div class="location-item">
-                        <h4>🌊 Baker Beach Community Clean</h4>
-                        <p>📅 Sunday, Dec 8, 2025 - 10:00 AM</p>
-                        <p>📍 Baker Beach, San Francisco</p>
-                        <p>👥 15 volunteers signed up</p>
-                    </div>
-                    <div class="location-item">
-                        <h4>🐚 Half Moon Bay Cleanup</h4>
-                        <p>📅 Saturday, Dec 14, 2025 - 8:30 AM</p>
-                        <p>📍 Half Moon Bay State Beach</p>
-                        <p>👥 31 volunteers signed up</p>
-                    </div>
-                </div>
-                <button class="btn btn-primary" onclick="MapManager.getUserLocation()">
-                    📍 Find Events Near Me
-                </button>
-            </div>
-        `;
-        
-        // Add styles for fallback
-        if (!document.querySelector('#map-fallback-styles')) {
-            const style = document.createElement('style');
-            style.id = 'map-fallback-styles';
-            style.textContent = `
-                .map-fallback-content { padding: 2rem; text-align: center; }
-                .location-list { display: grid; gap: 1rem; margin: 2rem 0; }
-                .location-item { 
-                    background: white; 
-                    padding: 1.5rem; 
-                    border-radius: var(--border-radius); 
-                    box-shadow: var(--box-shadow); 
-                    text-align: left;
-                }
-                .location-item h4 { margin-bottom: 0.5rem; color: var(--ocean-blue); }
-                .location-item p { margin-bottom: 0.25rem; font-size: 0.9rem; }
-            `;
-            document.head.appendChild(style);
-        }
-    },
-    
-    addCleanupEvents() {
-        const events = [
-            { lat: 37.7594, lng: -122.5107, title: 'Ocean Beach Cleanup', date: 'Dec 7, 2025' },
-            { lat: 37.7937, lng: -122.4804, title: 'Baker Beach Community Clean', date: 'Dec 8, 2025' },
-            { lat: 37.4636, lng: -122.4286, title: 'Half Moon Bay Cleanup', date: 'Dec 14, 2025' }
-        ];
-        
-        events.forEach(event => {
-            const marker = L.marker([event.lat, event.lng])
-                .addTo(this.map)
-                .bindPopup(`<b>${event.title}</b><br>${event.date}`);
-            
-            this.markers.push(marker);
-        });
+        // Disabled to avoid conflicts with Google Maps iframe
+        console.log('MapManager: Using Google Maps iframe instead of Leaflet');
+        return;
     },
     
     getUserLocation() {
@@ -630,6 +544,15 @@ const PerformanceManager = {
 
 // Main Application Initialization
 document.addEventListener('DOMContentLoaded', () => {
+    // Clear any existing map content that might be cached
+    const mapContainer = document.getElementById('cleanup-map');
+    if (mapContainer) {
+        mapContainer.remove(); // Completely remove the element
+    }
+    
+    // Clear localStorage to remove any cached data
+    localStorage.removeItem('shoresquad-map-fallback');
+    
     // Initialize all modules
     Navigation.init();
     CrewManager.init();
@@ -640,10 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Weather.init();
     }, 500);
     
-    // Initialize map with a delay for better loading experience
-    setTimeout(() => {
-        MapManager.init();
-    }, 1000);
+    // Note: MapManager completely disabled - Google Maps iframe is used instead
     
     // Set initialization flag
     ShoreSquad.isInitialized = true;

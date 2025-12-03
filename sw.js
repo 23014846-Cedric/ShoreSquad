@@ -1,7 +1,7 @@
 // ShoreSquad Service Worker
 // Enables offline functionality and faster loading
 
-const CACHE_NAME = 'shoresquad-v1';
+const CACHE_NAME = 'shoresquad-v2'; // Updated version to clear old cache
 const urlsToCache = [
   '/',
   '/index.html',
